@@ -14,10 +14,16 @@ jobs:
   sync-and-review:
     runs-on: ubuntu-latest
     steps:
-      - name: Require Codex review credentials
+      - name: Check for optional CI reviewer credential
+        id: auth
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: test -n "$OPENAI_API_KEY"
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/checkout@v5
         with:
@@ -54,6 +60,8 @@ jobs:
               --body "Automated upstream sync candidate. Codex review is posted below. A human must review and merge; this workflow never merges automatically."
             pr_number=$(gh pr list --base phantasy/main --head upstream-sync/main --json number --jq '.[0].number')
           fi
+          gh label create agent-review-required --color BFDADC --description "Subscription-authenticated agent review required before merge" 2>/dev/null || true
+          gh pr edit "$pr_number" --add-label agent-review-required
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
 
@@ -70,7 +78,7 @@ jobs:
 
       - name: Review upstream diff with Codex
         id: codex
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.sync.outputs.changed == 'true' && steps.auth.outputs.available == 'true'
         uses: openai/codex-action@54e817e77767f274e7e9ceb9da755fb5c62ce25d # v1
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
@@ -82,8 +90,8 @@ jobs:
             with file and line references. If no actionable issue is found, say so and mention that human review
             is still required before merge.
 
-      - name: Post Codex review to the sync PR
-        if: steps.sync.outputs.changed == 'true'
+      - name: Post automated Codex review to the sync PR
+        if: steps.sync.outputs.changed == 'true' && steps.auth.outputs.available == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REVIEW: ${{ steps.codex.outputs.final-message }}
@@ -95,4 +103,16 @@ jobs:
           $REVIEW
 
           This is an advisory review. A human must review and merge this PR.
+          EOF
+
+      - name: Request local subscription review
+        if: steps.sync.outputs.changed == 'true' && steps.auth.outputs.available != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.sync.outputs.pr_number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body-file - <<'EOF'
+          ## Agent review required
+
+          No CI API key is configured. Before merging, review this upstream diff with a signed-in local agent (Codex, Grok Build, or Antigravity CLI), then leave the findings on this PR. A human must still review and merge it.
           EOF
