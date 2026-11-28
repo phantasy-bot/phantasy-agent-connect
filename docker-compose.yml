@@ -10,7 +10,7 @@ services:
     volumes:
       - connector_data:/app/data
     environment:
-      - PROJECT_NAME=ConnectorHub
+      - PROJECT_NAME=Phantasy Agent Connect
       - HOST=0.0.0.0
       - PORT=8000
     restart: unless-stopped

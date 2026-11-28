@@ -1,4 +1,6 @@
-# Open Agent Connector
+# Phantasy Agent Connect
+
+Phantasy Agent Connect is Phantasy's maintained fork of [Open Agent Connector](https://github.com/Anil-matcha/open-agent-connector). It keeps the upstream Apache-2.0 license and attribution; see [UPSTREAM.md](UPSTREAM.md) for the review-first sync process.
 
 **An open-source, self-hosted integration gateway for AI agents.** Connect accounts to app APIs, keep credentials in your own runtime, and let agents discover and run actions through the Model Context Protocol (MCP) or a REST API.
 
@@ -6,9 +8,13 @@ This project is for developers who want to inspect, run, and extend their own ag
 
 ## Project description
 
-Open Agent Connector gives an agent a consistent way to discover connected services, find an action, read its input schema, and execute it. A FastAPI backend manages provider definitions, connections, outbound requests, and run records. A Next.js console provides screens for browsing providers and actions, managing connections and runtime tokens, and reviewing activity. SQLite stores application data locally by default, with PostgreSQL supported via SQLAlchemy async and Alembic migrations.
+Phantasy Agent Connect gives an agent a consistent way to discover connected services, find an action, read its input schema, and execute it. A FastAPI backend manages provider definitions, connections, outbound requests, and run records. A Next.js console provides screens for browsing providers and actions, managing connections and runtime tokens, and reviewing activity. SQLite stores application data locally by default, with PostgreSQL supported via SQLAlchemy async and Alembic migrations.
 
 The catalog currently registers **263 providers** with **8,472 actions** (counted from `server/app/providers/registry.py` and `actions_catalog.json`) spanning Developer tools, Project Management & CRM, Communication, Storage, AI/ML, E-Commerce, Social Media, Financial, and Utilities. For a complete list of all 263 providers, auth types, action counts, and category classifications, see [PROVIDER_GUIDE.md](PROVIDER_GUIDE.md). Registered does not mean battle-tested: not every provider action or OAuth flow has been verified against a live account, so confirm the ones you depend on.
+
+## Phantasy Agent Connect
+
+Start the gateway with Docker Compose from this repository. The MCP endpoint is `http://localhost:8000/mcp`; the console is `http://localhost:3000`. Create a scoped runtime token in the console and store it in the Phantasy agent secret vault under `integrations/phantasy-agent-connect`. In a Phantasy project, add the **Phantasy Agent Connect** MCP preset; it references the local endpoint and injects the bearer token at runtime. For a hosted deployment, configure the preset endpoint in project MCP settings to your deployment's `/mcp` URL. Never commit a runtime token to `.mcp.json`.
 
 ## Features
 

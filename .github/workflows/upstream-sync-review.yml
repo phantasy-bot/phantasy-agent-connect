@@ -1,0 +1,98 @@
+name: Upstream sync review
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 9 * * 1"
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  sync-and-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require Codex review credentials
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: test -n "$OPENAI_API_KEY"
+
+      - uses: actions/checkout@v5
+        with:
+          ref: phantasy/main
+          persist-credentials: true
+
+      - name: Merge upstream into a review branch
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Anil-matcha/open-agent-connector.git
+          git fetch upstream main
+          git switch -C upstream-sync/main
+          if git merge --no-edit --no-ff upstream/main; then
+            if git diff --quiet phantasy/main...HEAD; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          else
+            git merge --abort
+            echo "Upstream sync has conflicts. Resolve them on an upstream sync branch and open a PR manually." >&2
+            exit 1
+          fi
+          git fetch origin refs/heads/upstream-sync/main:refs/remotes/origin/upstream-sync/main || true
+          git push --force-with-lease origin upstream-sync/main
+          pr_number=$(gh pr list --base phantasy/main --head upstream-sync/main --json number --jq '.[0].number // empty')
+          if [ -z "$pr_number" ]; then
+            gh pr create --base phantasy/main --head upstream-sync/main \
+              --title "Upstream sync: open-agent-connector" \
+              --body "Automated upstream sync candidate. Codex review is posted below. A human must review and merge; this workflow never merges automatically."
+            pr_number=$(gh pr list --base phantasy/main --head upstream-sync/main --json number --jq '.[0].number')
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.sync.outputs.changed == 'true'
+        with:
+          ref: upstream-sync/main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch Phantasy base for review
+        if: steps.sync.outputs.changed == 'true'
+        run: git fetch --no-tags origin phantasy/main
+
+      - name: Review upstream diff with Codex
+        id: codex
+        if: steps.sync.outputs.changed == 'true'
+        uses: openai/codex-action@54e817e77767f274e7e9ceb9da755fb5c62ce25d # v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":read-only"
+          prompt: |
+            Review the upstream sync diff from origin/phantasy/main to HEAD in this fork.
+            Look for regressions, security issues, behavior changes that conflict with Phantasy customizations,
+            and conflicts hidden by an apparently clean merge. Do not modify files. Report specific findings
+            with file and line references. If no actionable issue is found, say so and mention that human review
+            is still required before merge.
+
+      - name: Post Codex review to the sync PR
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW: ${{ steps.codex.outputs.final-message }}
+          PR_NUMBER: ${{ steps.sync.outputs.pr_number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body-file - <<EOF
+          ## Codex upstream review
+
+          $REVIEW
+
+          This is an advisory review. A human must review and merge this PR.
+          EOF

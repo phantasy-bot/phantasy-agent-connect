@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ConnectorHub - AI Agent Gateway",
-  description: "Minimal connector gateway connecting AI agents to external tools and APIs safely.",
+  title: "Phantasy Agent Connect",
+  description: "Self-hosted connected apps and MCP tools for Phantasy agents.",
 };
 
 export default function RootLayout({

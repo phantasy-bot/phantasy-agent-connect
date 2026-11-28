@@ -73,10 +73,10 @@ export function Sidebar() {
         <div className="h-14 px-4 flex items-center justify-between border-b border-zinc-100 shrink-0">
           <Link href="/" onClick={close} className="flex items-center gap-2">
             <div className="w-6 h-6 rounded bg-zinc-900 flex items-center justify-center text-white font-bold text-xs">
-              C
+              P
             </div>
             <span className="font-semibold text-xs tracking-tight text-zinc-900">
-              ConnectorHub
+              Phantasy Agent Connect
             </span>
           </Link>
           <div className="flex items-center gap-2">
