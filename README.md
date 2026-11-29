@@ -37,6 +37,12 @@ These products overlap in connecting apps to software and AI agents, but they ha
 
 ## Architecture
 
+### Phantasy desktop runtime
+
+Phantasy desktop builds can package the API as a platform-native executable and the console as a Next.js standalone server. The desktop app supervises both processes and stores their state in its own application data directory, without requiring Docker Desktop or a system Python/Node.js installation. From the Phantasy app repository, run `pnpm agent-connect:build` with this repository checked out alongside it and PyInstaller installed in the build Python environment. Build each native target on that operating system and architecture; the output is written to `apps/desktop/prod-resources/agent-connect`.
+
+Docker Compose remains an optional self-hosting path for deployments that prefer containers.
+
 ```text
 Agent or application
         │

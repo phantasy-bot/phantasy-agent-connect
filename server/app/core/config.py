@@ -6,11 +6,17 @@ import secrets
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
+def _resolve_data_dir() -> Path:
+    raw = os.environ.get("CONNECTOR_DATA_DIR") or os.environ.get("DATA_DIR")
+    return Path(raw).expanduser().resolve() if raw and raw.strip() else BASE_DIR / "data"
+
+DATA_DIR = _resolve_data_dir()
+
 def _resolve_encryption_key() -> str:
     env_key = os.environ.get("CONNECTOR_ENCRYPTION_KEY") or os.environ.get("ENCRYPTION_KEY")
     if env_key and env_key.strip():
         return env_key.strip()
-    key_file = BASE_DIR / "data" / ".secret.key"
+    key_file = DATA_DIR / ".secret.key"
     if key_file.exists():
         key_val = key_file.read_text(encoding="utf-8").strip()
         if key_val:
@@ -24,7 +30,7 @@ def _resolve_admin_token() -> str:
     env_token = os.environ.get("CONNECTOR_ADMIN_TOKEN") or os.environ.get("ADMIN_TOKEN")
     if env_token and env_token.strip():
         return env_token.strip()
-    token_file = BASE_DIR / "data" / ".admin_token"
+    token_file = DATA_DIR / ".admin_token"
     if token_file.exists():
         val = token_file.read_text(encoding="utf-8").strip()
         if val:
@@ -52,8 +58,8 @@ class Settings(BaseSettings):
     HOSTED_DOMAIN: str = "connector.suparagent.ai"
     
     # SQLite Database
-    DATABASE_URL: str = f"sqlite+aiosqlite:///{BASE_DIR / 'data' / 'connector.db'}"
-    DATA_DIR: Path = BASE_DIR / "data"
+    DATABASE_URL: str = f"sqlite+aiosqlite:///{DATA_DIR / 'connector.db'}"
+    DATA_DIR: Path = DATA_DIR
     
     # Cryptographic AES-256-GCM encryption key
     ENCRYPTION_KEY: str = Field(
