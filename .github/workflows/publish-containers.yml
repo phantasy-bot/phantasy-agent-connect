@@ -1,0 +1,58 @@
+name: Publish Agent Connect containers
+
+on:
+  push:
+    branches: [phantasy/main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Sign in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Container tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: |
+            ghcr.io/phantasy-bot/phantasy-agent-connect-api
+            ghcr.io/phantasy-bot/phantasy-agent-connect-console
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
+            type=sha,prefix=sha-
+
+      - name: Publish API image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./server
+          push: true
+          tags: ghcr.io/phantasy-bot/phantasy-agent-connect-api:${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'main' }},ghcr.io/phantasy-bot/phantasy-agent-connect-api:sha-${{ github.sha }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Publish console image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./client
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+          tags: ghcr.io/phantasy-bot/phantasy-agent-connect-console:${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'main' }},ghcr.io/phantasy-bot/phantasy-agent-connect-console:sha-${{ github.sha }}
+          labels: ${{ steps.meta.outputs.labels }}
