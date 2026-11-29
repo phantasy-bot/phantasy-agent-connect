@@ -20,7 +20,7 @@ function run(command, args, options = {}) {
 }
 
 const pyInstaller = process.env.PYINSTALLER ?? "pyinstaller";
-const npm = process.env.NPM ?? "npm";
+const npm = process.env.NPM ?? (process.platform === "win32" ? "npm.cmd" : "npm");
 const buildRoot = path.join(root, ".build", "phantasy-runtime");
 rmSync(buildRoot, { recursive: true, force: true });
 mkdirSync(buildRoot, { recursive: true });
@@ -60,7 +60,10 @@ run(pyInstaller, [
   "main.py",
 ], { cwd: server });
 
-run(npm, ["install", "--no-audit", "--no-fund"], { cwd: client });
+run(npm, ["install", "--no-audit", "--no-fund"], {
+  cwd: client,
+  shell: process.platform === "win32",
+});
 run(npm, ["run", "build"], {
   cwd: client,
   env: { ...process.env, NEXT_PUBLIC_API_URL: "http://127.0.0.1:8000" },
@@ -81,4 +84,6 @@ const builtBinary = path.join(buildRoot, "api", binaryName);
 if (!existsSync(builtBinary)) throw new Error(`PyInstaller did not produce ${binaryName}.`);
 cpSync(builtBinary, path.join(output, "api", binaryName));
 if (process.platform !== "win32") chmodSync(path.join(output, "api", binaryName), 0o755);
+cpSync(path.join(root, "LICENSE"), path.join(output, "LICENSE.agent-connect"));
+cpSync(path.join(root, "UPSTREAM.md"), path.join(output, "UPSTREAM.md"));
 console.log(`Phantasy Agent Connect runtime written to ${output}`);
