@@ -65,18 +65,18 @@ export function Sidebar() {
 
       {/* Sidebar Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-zinc-200 flex flex-col shrink-0 select-none shadow-2xl transition-transform duration-200 ease-in-out md:static md:w-56 md:h-screen md:shadow-none md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#0e0e12] border-r border-white/[0.06] flex flex-col shrink-0 select-none shadow-2xl transition-transform duration-200 ease-in-out md:static md:w-56 md:h-screen md:shadow-none md:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand */}
-        <div className="h-14 px-4 flex items-center justify-between border-b border-zinc-100 shrink-0">
-          <Link href="/" onClick={close} className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-zinc-900 flex items-center justify-center text-white font-bold text-xs">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-white/[0.06] shrink-0">
+          <Link href="/" onClick={close} className="flex items-center gap-2.5">
+            <div className="w-6 h-6 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white font-bold text-xs">
               P
             </div>
-            <span className="font-semibold text-xs tracking-tight text-zinc-900">
-              Phantasy Agent Connect
+            <span className="font-semibold text-xs tracking-tight text-zinc-100">
+              Agent Connect
             </span>
           </Link>
           <div className="flex items-center gap-2">
@@ -87,10 +87,10 @@ export function Sidebar() {
               <span
                 className={`w-2 h-2 rounded-full ${
                   serverOnline === null
-                    ? "bg-zinc-300"
+                    ? "bg-zinc-600"
                     : serverOnline
-                      ? "bg-emerald-500 animate-pulse"
-                      : "bg-rose-500"
+                      ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"
+                      : "bg-rose-400"
                 }`}
               />
             </div>
@@ -99,7 +99,7 @@ export function Sidebar() {
             <button
               type="button"
               onClick={close}
-              className="md:hidden p-1 rounded-md text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors"
+              className="md:hidden p-1 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.08] transition-colors"
               aria-label="Close navigation"
             >
               <X size={16} />
@@ -109,7 +109,7 @@ export function Sidebar() {
 
         {/* Navigation */}
         <nav className="p-3 flex-1 space-y-0.5 overflow-y-auto">
-          <div className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider px-2 py-1 select-none">
+          <div className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider px-2.5 py-1.5 select-none">
             Platform
           </div>
           {navItems.map((item) => {
@@ -119,13 +119,13 @@ export function Sidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={close}
-                className={`flex items-center gap-2.5 px-2.5 py-2 md:py-1.5 text-xs rounded-md transition-colors ${
+                className={`flex items-center gap-2.5 px-2.5 py-2 md:py-1.5 text-xs rounded-lg transition-colors ${
                   isActive
-                    ? "bg-zinc-100 text-zinc-900 font-medium"
-                    : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
+                    ? "bg-white/[0.08] text-white font-medium border border-white/[0.06]"
+                    : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] border border-transparent"
                 }`}
               >
-                <span className={isActive ? "text-zinc-900" : "text-zinc-400"}>
+                <span className={isActive ? "text-zinc-100" : "text-zinc-500"}>
                   {item.icon}
                 </span>
                 <span>{item.label}</span>
@@ -138,18 +138,18 @@ export function Sidebar() {
         <AccessControl />
 
         {/* Legal & Compliance Footer */}
-        <div className="px-4 py-2.5 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-400 select-none">
+        <div className="px-4 py-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-500 select-none">
           <Link
             href="/privacy"
             onClick={close}
-            className="hover:text-zinc-600 transition-colors"
+            className="hover:text-zinc-300 transition-colors"
           >
             Privacy
           </Link>
           <Link
             href="/terms"
             onClick={close}
-            className="hover:text-zinc-600 transition-colors"
+            className="hover:text-zinc-300 transition-colors"
           >
             Terms
           </Link>

@@ -20,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="h-full overflow-hidden bg-zinc-50 text-zinc-900 font-sans selection:bg-zinc-200 selection:text-zinc-900">
+    <html lang="en" className={`${inter.variable} dark h-full antialiased`}>
+      <body className="h-full overflow-hidden bg-[#0b0b0e] text-zinc-100 font-sans selection:bg-white/15 selection:text-white">
         <MobileNavProvider>{children}</MobileNavProvider>
       </body>
     </html>

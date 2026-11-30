@@ -1,5 +1,10 @@
 from typing import Dict, List, Optional
 from app.providers.base import Provider, Action
+from app.providers.builtins.phantasy_extras import (
+    FanvueProvider,
+    ThreadsProvider,
+    ForgejoProvider,
+)
 
 # Google Ecosystem Providers
 from app.providers.builtins.google import (
@@ -610,6 +615,11 @@ class ProviderRegistry:
         self.register(HunterProvider())
         self.register(GoogleMapsProvider())
         self.register(OpenWeatherProvider())
+
+        # 15. Phantasy Built-in Extras
+        self.register(FanvueProvider())
+        self.register(ThreadsProvider())
+        self.register(ForgejoProvider())
 
     def register(self, provider: Provider):
         self._providers[provider.service] = provider

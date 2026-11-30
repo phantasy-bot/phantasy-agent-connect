@@ -48,28 +48,37 @@ export function Modal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-xs">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
-        className={`w-full ${maxWidthClasses[maxWidth]} bg-white border border-zinc-200 rounded-lg shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-100 flex flex-col max-h-[90vh]`}
+        role="dialog"
+        aria-modal="true"
+        className={`w-full ${maxWidthClasses[maxWidth]} bg-[#141418] border border-white/10 rounded-2xl shadow-2xl ring-1 ring-white/[0.04] overflow-hidden flex flex-col max-h-[90vh]`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-100">
-          <div>
-            <h3 className="text-sm font-semibold text-zinc-900">{title}</h3>
+        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-white/[0.06] bg-white/[0.015]">
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold text-zinc-100 tracking-tight">{title}</h3>
             {description && (
-              <p className="text-xs text-zinc-500 mt-0.5">{description}</p>
+              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{description}</p>
             )}
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-zinc-400 hover:text-zinc-700 p-1 rounded-md hover:bg-zinc-100 transition-colors"
+            aria-label="Close modal"
+            className="text-zinc-400 hover:text-zinc-100 p-1.5 rounded-lg hover:bg-white/[0.08] transition-colors shrink-0 -mr-1 -mt-0.5"
           >
             <X size={15} />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-4 overflow-y-auto text-sm text-zinc-700">{children}</div>
+        <div className="p-5 overflow-y-auto text-sm text-zinc-300">{children}</div>
       </div>
     </div>
   );

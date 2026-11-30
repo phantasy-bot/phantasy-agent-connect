@@ -16,14 +16,19 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center font-medium rounded-md transition-colors focus:outline-none focus:ring-1 focus:ring-zinc-400 disabled:opacity-50 disabled:cursor-not-allowed select-none";
+    "inline-flex items-center justify-center font-medium rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-white/20 disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer";
 
   const variants = {
-    primary: "bg-zinc-900 text-white hover:bg-zinc-800 border border-zinc-900",
-    secondary: "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 border border-zinc-200",
-    outline: "bg-white text-zinc-800 hover:bg-zinc-50 border border-zinc-200",
-    ghost: "bg-transparent text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100",
-    danger: "bg-rose-600 text-white hover:bg-rose-700 border border-rose-600",
+    primary:
+      "bg-zinc-100 text-zinc-950 hover:bg-white border border-white/20 shadow-xs",
+    secondary:
+      "bg-white/[0.07] text-zinc-200 hover:bg-white/[0.12] border border-white/10",
+    outline:
+      "bg-transparent text-zinc-200 hover:bg-white/[0.06] border border-white/10 hover:border-white/20",
+    ghost:
+      "bg-transparent text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]",
+    danger:
+      "bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/30",
   };
 
   const sizes = {

@@ -5,15 +5,23 @@
 }
 
 :root {
-  --background: #fafafa;
-  --foreground: #18181b;
+  --background: #0b0b0e;
+  --surface: #121216;
+  --surface-elevated: #18181d;
+  --surface-hover: #1e1e24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --muted-foreground: #71717a;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #fafafa;
-  color: #18181b;
+  background-color: var(--background);
+  color: var(--foreground);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom scrollbar for data tables and logs */
@@ -25,9 +33,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: rgba(255, 255, 255, 0.22);
 }
