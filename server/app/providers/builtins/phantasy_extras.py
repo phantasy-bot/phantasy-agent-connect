@@ -126,7 +126,7 @@ class FanvueProvider(Provider):
             base_url="https://api.fanvue.com",
         )
         base = "https://api.fanvue.com"
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.get_profile",
                 name="Get Creator Profile",
@@ -138,7 +138,7 @@ class FanvueProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.list_chats",
                 name="List Chats",
@@ -150,7 +150,7 @@ class FanvueProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.get_chat_messages",
                 name="Get Chat Messages",
@@ -167,7 +167,7 @@ class FanvueProvider(Provider):
                 path_params=["userUuid"],
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.send_message",
                 name="Send Chat Message",
@@ -187,7 +187,7 @@ class FanvueProvider(Provider):
                 path_params=["userUuid"],
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.list_posts",
                 name="List Posts",
@@ -199,7 +199,7 @@ class FanvueProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.create_post",
                 name="Create Post",
@@ -218,7 +218,7 @@ class FanvueProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="fanvue.list_subscribers",
                 name="List Subscribers",
@@ -244,7 +244,7 @@ class ThreadsProvider(Provider):
             base_url="https://graph.threads.net/v1.0",
         )
         base = "https://graph.threads.net/v1.0"
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="threads.get_profile",
                 name="Get Threads Profile",
@@ -256,7 +256,7 @@ class ThreadsProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="threads.list_posts",
                 name="List Threads Posts",
@@ -268,8 +268,8 @@ class ThreadsProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(_ThreadsPublishAction(is_reply=False))
-        self.add_action(
+        self.register_action(_ThreadsPublishAction(is_reply=False))
+        self.register_action(
             _HttpAction(
                 action_id="threads.list_replies",
                 name="List Post Replies",
@@ -286,7 +286,7 @@ class ThreadsProvider(Provider):
                 path_params=["mediaId"],
             )
         )
-        self.add_action(_ThreadsPublishAction(is_reply=True))
+        self.register_action(_ThreadsPublishAction(is_reply=True))
 
 
 class ForgejoProvider(Provider):
@@ -301,7 +301,7 @@ class ForgejoProvider(Provider):
             base_url="https://codeberg.org/api/v1",
         )
         base = "https://codeberg.org/api/v1"
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.get_user",
                 name="Get Authenticated User",
@@ -313,7 +313,7 @@ class ForgejoProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.list_repos",
                 name="List Repositories",
@@ -325,7 +325,7 @@ class ForgejoProvider(Provider):
                 default_base_url=base,
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.list_issues",
                 name="List Repository Issues",
@@ -345,7 +345,7 @@ class ForgejoProvider(Provider):
                 path_params=["owner", "repo"],
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.create_issue",
                 name="Create Issue",
@@ -367,7 +367,7 @@ class ForgejoProvider(Provider):
                 path_params=["owner", "repo"],
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.list_pull_requests",
                 name="List Pull Requests",
@@ -387,7 +387,7 @@ class ForgejoProvider(Provider):
                 path_params=["owner", "repo"],
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.create_pull_request",
                 name="Create Pull Request",
@@ -411,7 +411,7 @@ class ForgejoProvider(Provider):
                 path_params=["owner", "repo"],
             )
         )
-        self.add_action(
+        self.register_action(
             _HttpAction(
                 action_id="forgejo.comment_issue",
                 name="Comment on Issue or PR",
