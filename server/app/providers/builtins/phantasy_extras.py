@@ -120,7 +120,7 @@ class FanvueProvider(Provider):
             service="fanvue",
             display_name="Fanvue",
             category="Social & Creator",
-            auth_types=["api_key"],
+            auth_types=["oauth2"],
             description="Automate creator messaging, posts, and subscriber workflows on Fanvue.",
             homepage_url="https://fanvue.com",
             base_url="https://api.fanvue.com",

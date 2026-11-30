@@ -20,6 +20,18 @@ from app.providers.registry import registry
 
 # Built-in OAuth provider endpoints and default scopes
 OAUTH_PROVIDERS: Dict[str, Dict[str, Any]] = {
+    "fanvue": {
+        "display_name": "Fanvue",
+        "authorize_url": "https://auth.fanvue.com/oauth2/auth",
+        "token_url": "https://auth.fanvue.com/oauth2/token",
+        "default_scopes": ["openid", "offline_access", "offline", "read:self", "read:chat", "write:chat", "read:post", "write:post", "read:fan"],
+    },
+    "threads": {
+        "display_name": "Threads (Meta)",
+        "authorize_url": "https://threads.net/oauth/authorize",
+        "token_url": "https://graph.threads.net/oauth/access_token",
+        "default_scopes": ["threads_basic", "threads_content_publish", "threads_manage_replies"],
+    },
     "github": {
         "display_name": "GitHub",
         "authorize_url": "https://github.com/login/oauth/authorize",
